@@ -117,6 +117,18 @@ const cardSeeds=[
  {id:'picpay-vanessa',name:'PicPay Vanessa',owner:'Vanessa',limit:null,invoice:50,expenses:[['Gastos no cartão',50]]}
 ];
 cardSeeds.forEach(seed=>{if(!db.cards.some(c=>c.id===seed.id))db.cards.push(seed)});
+const maxCard=db.cards.find(c=>c.id==='picpay-max');
+if(maxCard){
+ maxCard.expenses=maxCard.expenses||[];
+ if(!maxCard.expenses.some(e=>e[0]==='Academia'))maxCard.expenses.push(['Academia',235]);
+ maxCard.invoice=maxCard.expenses.reduce((sum,e)=>sum+Number(e[1]||0),0);
+}
+if(!db.transactions.some(x=>x.id==='saving-dec-200')){
+ db.transactions.push({id:'saving-dec-200',name:'Reserva para poupança',type:'Despesa',category:'Poupança',owner:'Compartilhado',date:'2026-12-04',value:200});
+}
+if(!db.goals.some(x=>x.id==='goal-poupanca-dez')){
+ db.goals.push({id:'goal-poupanca-dez',name:'Poupança de dezembro',target:200,saved:200});
+}
 localStorage.setItem('meuFinanceiroData',JSON.stringify(db));
 function save(){localStorage.setItem('meuFinanceiroData',JSON.stringify(db));render()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
